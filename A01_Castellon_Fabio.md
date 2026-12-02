@@ -1,11 +1,11 @@
 # Actividad 01 · JavaScript moderno ES6+
 
-**Estudiante:** Apellido Nombre  
-**Repositorio:** Pendiente de publicación en GitHub
+**Estudiante:** Castellon Fabio  
+**Repositorio:** [dw2-castellon-fabio](https://github.com/fabio239/dw2-castellon-fabio)
 
 ## Checklist
 
-- [ ] Repositorio público dw2-apellido-nombre
+- [x] Repositorio público dw2-castellon-fabio
 - [x] const / let
 - [x] 2 o más arrow functions
 - [x] Template literals
