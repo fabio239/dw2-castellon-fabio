@@ -15,37 +15,47 @@
 ## Código principal
 
 ```js
-const frutas = [
-  { nombre: "Manzana", precio: 3, cantidad: 2 },
-  { nombre: "Plátano", precio: 1, cantidad: 4 },
+// Actividad 01 · JavaScript moderno ES6+
+const materia = "Diseño Web II";
+const estudiante = { nombre: "Fabio", apellido: "Castellon" };
+const { nombre, apellido } = estudiante;
+
+// Notas de ejemplo para probar el cálculo.
+const practicas = [80, 94];
+const evaluaciones = [90];
+const notas = [...practicas, ...evaluaciones];
+
+const saludar = (persona) => `Hola, ${persona}. Bienvenido a ${materia}.`;
+const calcularPromedio = (valores) => {
+  let suma = 0;
+  for (const valor of valores) {
+    suma += valor;
+  }
+  return suma / valores.length;
+};
+
+const promedio = calcularPromedio(notas);
+const mensajes = [
+  saludar(`${nombre} ${apellido}`),
+  `Estudiante: ${apellido} ${nombre} | Materia: ${materia}`,
+  `Notas de ejemplo: ${notas.join(", ")}`,
+  `Promedio: ${promedio.toFixed(2)}`,
+  `Resultado: ${promedio >= 51 ? "Aprobado" : "Reprobado"}`,
 ];
-const verduras = [{ nombre: "Zanahoria", precio: 2, cantidad: 3 }];
-const compras = [...frutas, ...verduras];
 
-const calcularSubtotal = ({ precio, cantidad }) => precio * cantidad;
-const describirCompra = ({ nombre, cantidad }, subtotal) =>
-  `${nombre} × ${cantidad} = Bs ${subtotal}`;
-
-let total = 0;
-const lineas = [];
-for (const producto of compras) {
-  const subtotal = calcularSubtotal(producto);
-  total += subtotal;
-  lineas.push(describirCompra(producto, subtotal));
+for (const mensaje of mensajes) {
+  console.log(mensaje);
 }
-lineas.push(`Total de la compra = Bs ${total}`);
-const resultado = lineas.join("\n");
-console.log(resultado);
-document.querySelector("#resultado").textContent = resultado;
+document.querySelector("#resultado").textContent = mensajes.join("\n");
 ```
 
 ## Captura
 
-![Lista de compras con sus subtotales y un total de Bs 16](a1-es6/captura.png)
+![Consola con el promedio de Fabio Castellon](a1-es6/captura.png)
 
 ## Explicación
 
-Uní las listas de frutas y verduras con spread para recorrer toda la compra en un solo bucle.  
-Usé destructuring para extraer el precio y la cantidad que necesita la función de subtotal.  
-Al sumar cada subtotal, entendí por qué el acumulador se declara con `let`.  
-Con los template literals pude mostrar en la consola cuánto cuesta cada producto de la lista.
+Guardé mi nombre y apellido en un objeto y usé destructuring para preparar el saludo.  
+Con spread uní las notas de prácticas y evaluaciones en un solo array.  
+Escribí dos funciones flecha: una para saludar y otra para sumar las notas y calcular el promedio.  
+Aprendí a usar template literals para mostrar el promedio y el resultado en la consola.
